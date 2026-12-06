@@ -1,0 +1,14 @@
+{
+  "name": "daiyipu-skills",
+  "owner": {
+    "name": "daiyipu"
+  },
+  "description": "戴宇的个人 Claude Code 插件市场（金融尽调/投研类 skill）",
+  "plugins": [
+    {
+      "name": "private-equity-investment-dd",
+      "source": "./",
+      "description": "证据驱动的私募股权尽调与 IC 决策包（BP/CIM/访谈/数据室 → IC 报告）"
+    }
+  ]
+}
