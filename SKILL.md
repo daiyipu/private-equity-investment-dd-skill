@@ -70,7 +70,7 @@ Use these references as needed:
 - `references/workflow.md`: step-by-step execution flow from raw materials to final report.
 - `references/basic-information-extraction.md`: mandatory factual extraction tables for company basics, transaction facts, material inventory, and source conflicts.
 - `references/book-fusion-coverage.md`: module-by-module map showing how the five local DD books should be fused in each report.
-- `references/html-report-output.md`: standalone HTML report requirements, layout guidance, sensitive-content rules, and browser QA checklist.
+- `references/html-report-output.md`: standalone HTML report requirements, sensitive-content rules, and browser QA checklist. Layout/typography house style (公文字体层级+浅底深色配色+双版式+容量纪律) lives in the `html-report-style` skill — copy its assets templates and run its gap measurement for slide-deck layout.
 - `references/module-checklists.md`: detailed module-by-module analysis and verification checklist. Use this for full DD reports, IC memos, and any request where Noah asks for professional depth.
 - `references/special-dd-adapters.md`: stage and transaction-type adapters for VC/growth, Pre-IPO, buyout/M&A, strategic investment, asset-heavy, factoring/supply-chain, real estate/infrastructure/mining/overseas, and similar special cases.
 - `references/industry-dd-adapters.md`: industry-specific diligence lenses for hard tech, semiconductor, pharma/medical, SaaS/platform, manufacturing, consumer/channel, project engineering, and asset-heavy models.

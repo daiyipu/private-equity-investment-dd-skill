@@ -21,10 +21,18 @@ The HTML report must include:
 
 - Use valid standalone HTML with inline CSS.
 - Prefer sober internal-report styling over marketing visuals.
-- Use clear section IDs and a clickable table of contents.
+- Use clear section IDs and a clickable table of contents (long scroll reports only).
 - Use tables for factual material, cap tables, transaction terms, red flags, and data requests.
 - For mobile, allow wide diligence tables to scroll horizontally within sections instead of compressing columns into unreadability.
 - Avoid decorative clutter. The report should feel like an investment committee document, not a landing page.
+
+## House Style（版式与呈现硬标准 → 统一由 html-report-style skill 维护）
+
+字体层级（公文体：方正小标宋/黑体/楷体/仿宋_GB2312，正文恒21px）、浅底深色配色（禁黑底白字）、双版式（版式A纵向文档版／版式B横版A4幻灯版）、每页容量纪律（拆页不缩字号）、gap 实测脚本、文件命名与版本迭代规则——**单一来源：`html-report-style` skill**（`~/.claude/skills/html-report-style/`：SKILL.md + references/style-guide.md + assets 两个版式模板骨架）。
+
+生成 HTML 报告时：复制对应版式模板（`assets/report-doc-a4.html` 或 `assets/report-slides-a4.html`）为新文件后填充内容，不自创样式；版式B交付前必须跑 gap 测量且全部 ≥30px（脚本见该 skill `references/style-guide.md` §7）。
+
+基线实现（样式争议时以此为准）：大晓vs苏度对比分析 20261118V1.0（版式A）／ V2.0（版式B，27页）。
 
 ## Sensitive Content Rules
 
@@ -67,14 +75,19 @@ For substantial reports, open the file in a browser and check:
 - desktop viewport has no page-level horizontal overflow;
 - mobile viewport is readable and tables scroll inside sections;
 - no obvious text overlap;
+- for slide-deck layout (版式B), run the headless-Chrome gap measurement from the `html-report-style` skill (`references/style-guide.md` §7) and confirm every slide gap ≥30px;
 - screenshots are saved if visual QA is important.
 
 ## File Naming
 
-Prefer:
+Follow the established delivery convention (Chinese filename, saved in the project's materials folder):
 
-`outputs/<project-slug>/<project-slug>-investment-dd-detailed-report.html`
+`<项目名><报告名><YYYYMMDD>V<版本>.html`
 
-For revisions:
+Examples:
 
-`<project-slug>-investment-dd-detailed-report-v2.html`
+`大晓机器人vs苏度科技世界模型企业对比分析20261118V1.0.html`
+`大晓机器人vs苏度科技世界模型企业对比分析20261118V2.0.html`
+
+- The filename carries the version. A revision = a new file with a bumped version; never overwrite the previous version in place.
+- YYYYMMDD is the report's authoring date, not the data snapshot date (state the snapshot date inside the report).
